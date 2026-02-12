@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For My Friend</title>
+  <meta name="description" content="A simple, minimal landing page." />
+
+  <!-- Social preview (optional) -->
+  <meta property="og:title" content="For My Friend" />
+  <meta property="og:description" content="A simple, minimal landing page." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg: #0b0f17;
+      --card: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.12);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.70);
+      --shadow: 0 18px 55px rgba(0,0,0,0.45);
+      --radius: 22px;
+      --max: 980px;
+      --pad: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% 10%, rgba(124, 92, 255, 0.25), transparent 60%),
+        radial-gradient(900px 600px at 90% 20%, rgba(0, 209, 255, 0.18), transparent 55%),
+        radial-gradient(900px 700px at 50% 90%, rgba(255, 206, 92, 0.10), transparent 60%),
+        var(--bg);
+      line-height: 1.5;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, input:focus-visible{
+      outline: 2px solid rgba(124, 92, 255, 0.9);
+      outline-offset: 3px;
+      border-radius: 10px;
+    }
+
+    .wrap{
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 42px 18px;
+    }
+
+    .container{
+      width: min(var(--max), 100%);
+      display: grid;
+      gap: 18px;
+    }
+
+    header{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 4px;
+    }
+
+    .brand{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 650;
+      letter-spacing: 0.2px;
+    }
+
+    .dot{
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(124, 92, 255, 0.95);
+      box-shadow: 0 0 0 6px rgba(124, 92, 255, 0.15);
+    }
+
+    .nav{
+      display: inline-flex;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .nav a{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .nav a:hover{
+      border-color: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+
+    .hero{
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(22px, 4vw, 38px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before{
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background:
+        radial-gradient(600px 240px at 15% 20%, rgba(124,92,255,0.25), transparent 55%),
+        radial-gradient(420px 220px at 80% 35%, rgba(0,209,255,0.18), transparent 55%);
+      pointer-events: none;
+      filter: blur(2px);
+      opacity: 0.9;
+    }
+
+    .hero-inner{
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px){
+      .hero-inner{ grid-template-columns: 1fr; }
+    }
+
+    h1{
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 18px);
+      max-width: 58ch;
+    }
+
+    .cta{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 120ms ease, background 160ms ease, border-color 160ms ease;
+      user-select: none;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(255,255,255,0.22);
+    }
+
+    .btn.primary{
+      border-color: rgba(124,92,255,0.65);
+      background: rgba(124,92,255,0.16);
+    }
+    .btn.primary:hover{
+      background: rgba(124,92,255,0.22);
+      border-color: rgba(124,92,255,0.85);
+    }
+
+    .card{
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .badge{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(0,0,0,0.18);
+      font-size: 13px;
+      width: fit-content;
+      margin-bottom: 14px;
+    }
+
+    .avatar{
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background:
+        radial-gradient(140px 120px at 30% 25%, rgba(255,255,255,0.12), transparent 60%),
+        radial-gradient(160px 120px at 70% 55%, rgba(124,92,255,0.18), transparent 60%),
+        rgba(255,255,255,0.04);
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,0.72);
+      text-align: center;
+      padding: 18px;
+    }
+
+    .avatar small{
+      color: rgba(255,255,255,0.62);
+      display: block;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    @media (max-width: 820px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    footer{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,0.55);
+      font-size: 13px;
+      padding: 10px 4px;
+    }
+
+    .sep{
+      height: 1px;
+      background: rgba(255,255,255,0.10);
+      margin: 8px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="container">
+      <header>
+        <a class="brand" href="#top" aria-label="Home">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Friend Page</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main class="hero" id="top">
+        <div class="hero-inner">
+          <section>
+            <div class="badge">Minimal • Clean • Personal</div>
+            <h1>Hi, I’m <span id="name">Your Friend</span>.</h1>
+            <p class="subtitle">
+              A simple landing page that says just enough — a clean space to share who I am,
+              what I do, and how to reach me.
+            </p>
+
+            <div class="cta">
+              <a class="btn primary" href="#contact">Get in touch</a>
+              <a class="btn" href="#about">Learn more</a>
+            </div>
+
+            <div class="grid" id="about">
+              <div class="card">
+                <strong>What I do</strong>
+                <div class="sep"></div>
+                <div style="color: var(--muted);">
+                  Add a short line about work, a hobby, or a mission.
+                </div>
+              </div>
+
+              <div class="card">
+                <strong>What I value</strong>
+                <div class="sep"></div>
+                <div style="color: var(--muted);">
+                  Keep it human. Clear ideas, kind conversations.
+                </div>
+              </div>
+
+              <div class="card">
+                <strong>What’s next</strong>
+                <div class="sep"></div>
+                <div style="color: var(--muted);">
+                  Share a current project, goal, or learning journey.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="card">
+            <div class="avatar" aria-label="Profile placeholder">
+              <div>
+                <div style="font-weight: 650; font-size: 16px;">Photo placeholder</div>
+                <small>Replace with an image if you want</small>
+              </div>
+            </div>
+
+            <div style="margin-top: 14px; color: var(--muted); font-size: 14px;">
+              <div style="display:flex; justify-content:space-between; gap:10px;">
+                <span>Location</span><span id="location">—</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; gap:10px; margin-top:8px;">
+                <span>Focus</span><span id="focus">—</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <section class="card" id="contact">
+        <strong>Contact</strong>
+        <div class="sep"></div>
+        <p style="margin: 0 0 12px; color: var(--muted);">
+          Add links to email and social profiles. Keep it simple.
+        </p>
+        <div class="cta">
+          <a class="btn primary" id="emailBtn" href="mailto:hello@example.com">Email</a>
+          <a class="btn" href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </section>
+
+      <footer>
+        <span>© <span id="year"></span> <span id="footerName">Your Friend</span></span>
+        <span style="color: rgba(255,255,255,0.45);">Built with plain HTML + CSS</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Quick customization: edit these values
+    const config = {
+      name: "Your Friend",
+      location: "City, Country",
+      focus: "Craft • Calm • Consistency",
+      email: "hello@example.com",
+      github: "https://github.com/yourfriend",
+      linkedin: "https://www.linkedin.com/in/yourfriend/"
+    };
+
+    // Apply config
+    document.getElementById("name").textContent = config.name;
+    document.getElementById("footerName").textContent = config.name;
+    document.getElementById("location").textContent = config.location;
+    document.getElementById("focus").textContent = config.focus;
+
+    const emailBtn = document.getElementById("emailBtn");
+    emailBtn.href = `mailto:${config.email}`;
+    emailBtn.textContent = `Email (${config.email})`;
+
+    // Update social links if you want
+    const links = document.querySelectorAll('#contact a.btn');
+    links.forEach(a => {
+      if (a.textContent.includes("GitHub")) a.href = config.github;
+      if (a.textContent.includes("LinkedIn")) a.href = config.linkedin;
+    });
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
